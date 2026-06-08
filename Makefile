@@ -47,6 +47,13 @@ dance:
 	cd flask-dance 2>/dev/null || git clone https://github.com/singingwolfboy/flask-dance.git
 	cd flask-dance && sed -i.old 's;"oauthlib.*";"oauthlib @ file://'`pwd`'/../";' pyproject.toml && uv venv && uv pip install -e '.[test]' && ./.venv/bin/coverage run -m pytest
 
+gen:
+	#---------------------------
+	# Regenerate the sync tree from the async source-of-truth.
+	# Edit files under oauthlib/_async/ and run `make gen` to refresh
+	# oauthlib/oauth1/, oauthlib/oauth2/, oauthlib/openid/.
+	python -m oauthlib._scripts.gen_sync
+
 .DEFAULT_GOAL := all
-.PHONY: clean bottle dance django flask requests
+.PHONY: clean bottle dance django flask requests gen
 all: bottle dance django flask requests

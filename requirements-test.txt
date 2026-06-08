@@ -1,4 +1,8 @@
 -r requirements.txt
+blinker>=1.4
+cryptography
+pyjwt>=2
 pytest>=4.0
+pytest-asyncio>=0.23
 pytest-cov>=2.6
 pytest-subtests

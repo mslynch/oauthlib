@@ -1,0 +1,25 @@
+name: codegen
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+jobs:
+  check-generated:
+    name: sync tree is up to date with async source
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: install tox
+        run: pip install tox
+      - name: regenerate sync from async
+        run: tox -e gen
+      - name: assert no diff
+        # If this fails: a contributor edited oauthlib/_async/ without
+        # running `tox -e gen` (or `make gen`). Run that locally, commit
+        # the regenerated files, and push.
+        run: git diff --exit-code

@@ -3,8 +3,26 @@ Changelog
 
 WIP
 ---
+Async support:
+* Added async variants of every OAuth1, OAuth2, and OpenID server/endpoint
+  class, exposed under ``oauthlib.oauth1.aio``, ``oauthlib.oauth2.aio``, and
+  ``oauthlib.openid.aio``. Class names match their sync counterparts. The
+  sync API is unchanged — existing code does not need to migrate.
+* Subclass ``oauthlib.oauth2.aio.RequestValidator`` (or the oauth1/openid
+  equivalents) to plug in async DB lookups, async client authentication,
+  etc. All methods on the async base classes are ``async def``.
+* Custom pre/post validator chains and ``token_generator`` /
+  ``refresh_token_generator`` user callables on the async path may be
+  either ``def`` or ``async def`` — both are dispatched correctly.
+* The async classes are generated from a single source-of-truth tree under
+  ``oauthlib/_async/`` by ``tox -e gen`` (uses the ``unasync`` library).
+  CI fails if the checked-in sync code is out of date.
+
 Misc:
 * #930: Add devcontainer, Add Python3.14, Python3.14t.
+* ``requirements-test.txt`` now pins ``blinker``, ``pyjwt``, and
+  ``cryptography`` explicitly (previously transitive); added
+  ``pytest-asyncio`` for async test support.
 
 3.3.1 (2025-06-19):
 ------------------

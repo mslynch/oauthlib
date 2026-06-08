@@ -20,6 +20,10 @@ def fread(fn):
 rsa_require = ['cryptography>=3.0.0']
 signedtoken_require = ['cryptography>=3.0.0', 'pyjwt>=2.0.0,<3']
 signals_require = ['blinker>=1.4.0']
+# `gen` extra: install with `pip install oauthlib[gen]` to run the codegen
+# script that regenerates the sync tree from oauthlib/_async/. Only needed
+# by contributors, not by end users (the generated tree is checked into git).
+gen_require = ['unasync>=0.6']
 
 setup(
     name='oauthlib',
@@ -32,12 +36,17 @@ setup(
     maintainer_email='jonathan.huot@gmail.com',
     platforms='any',
     license='BSD-3-Clause',
-    packages=find_packages(exclude=('docs', 'examples', 'tests', 'tests.*')),
+    packages=find_packages(exclude=(
+        'docs', 'examples', 'tests', 'tests.*',
+        # The codegen script is a developer tool, not part of the runtime.
+        'oauthlib._scripts', 'oauthlib._scripts.*',
+    )),
     python_requires='>=3.9',
     extras_require={
         'rsa': rsa_require,
         'signedtoken': signedtoken_require,
         'signals': signals_require,
+        'gen': gen_require,
     },
     url='https://github.com/oauthlib/oauthlib',
     project_urls={

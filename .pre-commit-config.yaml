@@ -50,3 +50,16 @@ repos:
     rev: v0.15.2
     hooks:
       - id: ruff-check
+
+  # Regenerate the sync tree from oauthlib/_async/ before commit so the
+  # checked-in sync code is never stale. The CI staleness check exists as a
+  # backstop, but this catches it locally.
+  - repo: local
+    hooks:
+      - id: oauthlib-gen-sync
+        name: regenerate sync from async source
+        entry: python -m oauthlib._scripts.gen_sync
+        language: python
+        additional_dependencies: [unasync>=0.6]
+        pass_filenames: false
+        files: ^oauthlib/_async/.*\.py$
